@@ -41,6 +41,12 @@
   .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
   section { padding: 80px 0; }
 
+  /* ---------- Barre de progression ---------- */
+  .progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 60;
+    background: linear-gradient(90deg, var(--accent), var(--blue));
+  }
+
   /* ---------- Navigation ---------- */
   nav {
     position: sticky; top: 0; z-index: 50;
@@ -114,6 +120,25 @@
     content: ""; position: absolute; inset: -6px; border-radius: 50%;
     border: 2px solid var(--accent); animation: ripple 1.8s ease-out infinite;
   }
+
+  /* Icônes flottantes autour de la photo */
+  .float-ico {
+    position: absolute; width: 42px; height: 42px; border-radius: 12px; background: #fff; color: var(--accent);
+    box-shadow: var(--shadow); display: grid; place-items: center; animation: floatY 5s ease-in-out infinite;
+  }
+  .float-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .float-ico.f1 { top: -18px; left: -22px; }
+  .float-ico.f2 { top: 40%; right: -26px; animation-delay: 1.2s; }
+  .float-ico.f3 { bottom: 70px; left: -18px; animation-delay: 2.2s; }
+
+  /* Illustration animée du flux de données */
+  .hero-illu { width: 100%; max-width: 440px; margin-top: 36px; animation: fadeUp 1s .4s ease both; }
+  .hero-illu .line { stroke-dasharray: 6 8; animation: dash 1.4s linear infinite; }
+  .hero-illu .pkt { animation: pulseDot 2.4s ease-in-out infinite; }
+  .hero-illu .pkt.b { animation-delay: .8s; }
+  .hero-illu .pkt.c { animation-delay: 1.6s; }
+  @keyframes dash { to { stroke-dashoffset: -28; } }
+  @keyframes pulseDot { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 
   /* ---------- Titres et apparition ---------- */
   .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--blue-dark); margin-bottom: 10px; }
@@ -201,6 +226,21 @@
   }
   @keyframes flow { 0% { left: -40%; } 100% { left: 110%; } }
 
+  /* ---------- Outils (logos) ---------- */
+  .logo-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px;
+  }
+  .logo-item {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px 10px; text-align: center; transition: transform .25s, border-color .25s;
+  }
+  .logo-item:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .logo-item img {
+    width: 52px; height: 52px; margin: 0 auto 10px; object-fit: contain; transition: transform .3s;
+  }
+  .logo-item:hover img { transform: scale(1.12) rotate(-4deg); }
+  .logo-item figcaption { font-size: 13px; font-weight: 700; color: var(--blue-dark); }
+
   /* ---------- Compétences ---------- */
   .skills-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
   @media (max-width: 860px) { .skills-wrap { grid-template-columns: 1fr; } }
@@ -269,6 +309,12 @@
   .soft:hover { transform: translateY(-4px); border-color: var(--accent); }
   .soft h4 { color: var(--blue-dark); font-size: 15px; margin-bottom: 4px; }
   .soft p { color: var(--muted); font-size: 14px; }
+  .ico {
+    width: 44px; height: 44px; border-radius: 12px; background: var(--blue-light); color: var(--blue);
+    display: grid; place-items: center; margin-bottom: 12px; transition: background .3s, color .3s, transform .3s;
+  }
+  .ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .soft:hover .ico { background: var(--accent); color: #fff; transform: rotate(-6deg) scale(1.05); }
 
   /* ---------- Expérience & formation ---------- */
   .timeline { position: relative; display: grid; gap: 22px; padding-left: 26px; }
@@ -433,6 +479,7 @@
   footer .wrap { text-align: left; }
 
   /* ---------- Animations ---------- */
+  .reveal, .flow .step { }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
   @keyframes ripple { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.2); opacity: 0; } }
@@ -447,11 +494,14 @@
 </head>
 <body>
 
+<div class="progress" id="progress"></div>
+
 <nav>
   <div class="logo">Cheikh <span>AFT</span></div>
   <ul>
     <li><a href="#apropos">À propos</a></li>
     <li><a href="#realisations">Réalisations</a></li>
+    <li><a href="#outils">Outils</a></li>
     <li><a href="#competences">Compétences</a></li>
     <li><a href="#experience">Expérience</a></li>
     <li><a href="#entreprise">Entreprise</a></li>
@@ -472,9 +522,27 @@
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         <a class="btn btn-ghost" href="#contact">Me contacter</a>
       </div>
+      <svg class="hero-illu" viewBox="0 0 420 110" aria-hidden="true">
+        <path class="line" d="M70 40 H180" stroke="#2E7D5B" stroke-width="2" fill="none"/>
+        <path class="line" d="M240 40 H350" stroke="#2E7D5B" stroke-width="2" fill="none"/>
+        <circle class="pkt" cx="50" cy="40" r="22" fill="#fff" stroke="#1F3A68" stroke-width="2"/>
+        <circle class="pkt b" cx="210" cy="40" r="22" fill="#fff" stroke="#2E7D5B" stroke-width="2"/>
+        <circle class="pkt c" cx="370" cy="40" r="22" fill="#fff" stroke="#1F3A68" stroke-width="2"/>
+        <g fill="none" stroke="#1F3A68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="50" cy="36" rx="8" ry="3"/><path d="M42 36v8a8 3 0 0 0 16 0v-8"/>
+          <path d="M202 42v-6M210 42v-12M218 42v-9"/>
+          <circle cx="370" cy="40" r="8"/><path d="M370 36v4l3 2"/>
+        </g>
+        <text x="50" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#142848">Collecte</text>
+        <text x="210" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#142848">Analyse</text>
+        <text x="370" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#142848">Décision</text>
+      </svg>
     </div>
     <div class="photo-wrap">
       <div class="photo-ring"></div>
+      <span class="float-ico f1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+      <span class="float-ico f2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></span>
+      <span class="float-ico f3" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/></svg></span>
       <img class="photo" src="assets/ma_photo.png" alt="Portrait de Cheikh Abdoulaye Fall Thiam">
       <div class="badge"><span class="pulse"></span> Master 2 SID · UADB</div>
     </div>
@@ -589,6 +657,60 @@
   </div>
 </section>
 
+<!-- ============ OUTILS (LOGOS) ============ -->
+<section id="outils" style="padding-top:0;">
+  <div class="wrap reveal">
+    <h2 class="section-title">Outils maîtrisés</h2>
+    <p class="section-sub">Les outils que j'utilise dans mes projets, de la collecte à la visualisation.</p>
+    <div class="logo-grid">
+      <figure class="logo-item">
+        <img src="assets/python.svg" alt="Logo Python" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>Python</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/sql.svg" alt="Logo SQL" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>SQL</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/powerbi.svg" alt="Logo Power BI" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>Power BI</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/bigquery.svg" alt="Logo Google BigQuery" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>BigQuery</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/looker.svg" alt="Logo Looker Studio" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>Looker Studio</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/spark.svg" alt="Logo Apache Spark" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>Apache Spark</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/kobotoolbox.svg" alt="Logo KoboToolbox" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>KoboToolbox</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/apps_script.svg" alt="Logo Google Apps Script" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>Apps Script</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/sheets.svg" alt="Logo Google Sheets" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>Google Sheets</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/linux.svg" alt="Logo Linux" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>Linux</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/git.svg" alt="Logo Git" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>Git / GitHub</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <!-- ============ COMPÉTENCES ============ -->
 <section id="competences" style="padding-top:0;">
   <div class="wrap reveal">
@@ -685,12 +807,12 @@
 
     <h3 class="sub-title">Compétences personnelles</h3>
     <div class="soft-grid">
-      <div class="soft"><h4>Rigueur</h4><p>Vérifier les données, contrôler la qualité et ne rien laisser au hasard.</p></div>
-      <div class="soft"><h4>Autonomie</h4><p>Prendre en charge un incident ou un projet de bout en bout.</p></div>
-      <div class="soft"><h4>Orientation solution</h4><p>Partir du besoin réel des équipes pour concevoir un outil qui sert.</p></div>
-      <div class="soft"><h4>Adaptabilité</h4><p>Passer de la maintenance au développement, puis à la supervision, sans perdre le fil.</p></div>
-      <div class="soft"><h4>Pédagogie</h4><p>Former et accompagner : tuteur en algorithmique et programmation, support aux utilisateurs.</p></div>
-      <div class="soft"><h4>Travail en équipe</h4><p>Superviser des enquêteurs et coordonner des activités sur le terrain.</p></div>
+      <div class="soft"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span><h4>Rigueur</h4><p>Vérifier les données, contrôler la qualité et ne rien laisser au hasard.</p></div>
+      <div class="soft"><span class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><h4>Autonomie</h4><p>Prendre en charge un incident ou un projet de bout en bout.</p></div>
+      <div class="soft"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span><h4>Orientation solution</h4><p>Partir du besoin réel des équipes pour concevoir un outil qui sert.</p></div>
+      <div class="soft"><span class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><h4>Adaptabilité</h4><p>Passer de la maintenance au développement, puis à la supervision, sans perdre le fil.</p></div>
+      <div class="soft"><span class="ico"><svg viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span><h4>Pédagogie</h4><p>Former et accompagner : tuteur en algorithmique et programmation, support aux utilisateurs.</p></div>
+      <div class="soft"><span class="ico"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h4>Travail en équipe</h4><p>Superviser des enquêteurs et coordonner des activités sur le terrain.</p></div>
     </div>
     <div class="chips" style="margin-top:18px;">
       <span class="chip soft-chip">Esprit d'analyse</span>
@@ -960,7 +1082,7 @@
       <a class="btn btn-wa" href="https://wa.me/221778374145?text=Bonjour%20Cheikh%2C%20je%20suis%20tomb%C3%A9%20sur%20votre%20portfolio%20et%20j%27aimerais%20%C3%A9changer%20avec%20vous%20au%20sujet%20d%27une%20opportunit%C3%A9." target="_blank" rel="noopener">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
         Écrire sur WhatsApp</a>
-      <a class="contact-card" href="assets/cv-cheikh-abdoulaye-fall-thiam.pdf" download>
+      <a class="contact-card" href="assets/CV_Cheikh_Abdoulaye_Fall_Thiam.pdf" download>
         <span class="label-line">
           <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
           Télécharger le CV</span>
@@ -976,11 +1098,6 @@
 </footer>
 
 <script>
-  // Toujours démarrer en haut de page (sauf si un lien pointe vers une section précise)
-  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  window.addEventListener('load', () => {
-    if (!location.hash) window.scrollTo(0, 0);
-  });
   // Apparition au défilement
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => {
@@ -1045,6 +1162,13 @@
   } else if (typed) {
     typed.textContent = roles[0];
   }
+
+  // Barre de progression de la lecture
+  const progressBar = document.getElementById('progress');
+  window.addEventListener('scroll', () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+  }, { passive: true });
 </script>
 </body>
 </html>
