@@ -1169,6 +1169,15 @@
     const max = document.documentElement.scrollHeight - window.innerHeight;
     progressBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
   }, { passive: true });
+  // Sur Android, forcer l'ouverture de WhatsApp classique (et non WhatsApp Business)
+  (function () {
+    const wa = document.querySelector('.btn-wa');
+    if (wa && /Android/i.test(navigator.userAgent)) {
+      const texte = "Bonjour Cheikh, je suis tombé sur votre portfolio et j'aimerais échanger avec vous au sujet d'une opportunité.";
+      wa.href = 'intent://send?phone=221778374145&text=' + encodeURIComponent(texte) +
+                '#Intent;scheme=whatsapp;package=com.whatsapp;end';
+    }
+  })();
 </script>
 </body>
 </html>
