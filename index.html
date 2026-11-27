@@ -1,359 +1,1113 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cheikh Abdoulaye Fall Thiam : Portfolio</title>
-  <meta name="description" content="Portfolio de Cheikh Abdoulaye Fall Thiam : données, outils de collecte et tableaux de bord pour le suivi de projets.">
-  <style>
-    :root {
-      --bleu: #1f3864;
-      --bleu-clair: #e8eef8;
-      --texte: #1e2a3a;
-      --gris: #5b6675;
-      --fond: #f7f9fc;
-      --vert: #25d366;
-      --bordure: #d9e1ec;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cheikh Abdoulaye Fall Thiam — Analyste Data & Développeur</title>
+<meta name="description" content="Portfolio de Cheikh Abdoulaye Fall Thiam : technicien supérieur en informatique, analyse de données, développement Python/Django, collecte de données et services Coumba Multiservices.">
+<style>
+  :root {
+    --blue: #1F3A68;
+    --blue-dark: #142848;
+    --blue-light: #E8EEF8;
+    --accent: #2E7D5B;
+    --accent-dark: #256B4C;
+    --orange: #F28C28;
+    --orange-soft: #B5651D;
+    --ink: #1A2233;
+    --muted: #5B6578;
+    --line: #DCE2EC;
+    --bg: #F7F9FC;
+    --card: #FFFFFF;
+    --shadow: 0 18px 40px -18px rgba(20, 40, 72, .35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--ink); background: var(--bg); line-height: 1.65; overflow-x: hidden;
+    text-align: left;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--blue); }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+  /* Icônes SVG inline (style Lucide, trait 2) */
+  .i {
+    width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
 
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--fond);
-      color: var(--texte);
-      line-height: 1.6;
-    }
+  /* ---------- Mise en page commune ---------- */
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 80px 0; }
 
-    img { max-width: 100%; display: block; }
+  /* ---------- Navigation ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 6vw; background: rgba(255,255,255,.9);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+  }
+  .logo { font-weight: 800; color: var(--blue-dark); }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 22px; list-style: none; }
+  nav a { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; }
+  nav a:hover { color: var(--accent); }
+  @media (max-width: 720px) { nav ul { display: none; } }
 
-    .conteneur {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+  /* ---------- Accueil (Hero) ---------- */
+  .hero {
+    padding: 80px 0 90px; position: relative; overflow: hidden;
+    background: radial-gradient(1100px 500px at 85% -10%, #D5E2F5 0%, transparent 60%),
+                linear-gradient(160deg, #FFFFFF 0%, var(--blue-light) 100%);
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 3fr 2fr; gap: 56px; align-items: start;
+    position: relative; z-index: 1;
+  }
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .photo-wrap { order: -1; justify-self: start; }
+  }
+  .eyebrow {
+    display: inline-block; padding: 6px 12px; border-radius: 999px; background: #fff;
+    color: var(--blue); font-size: 13px; font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    animation: fadeUp .8s ease both;
+  }
+  h1 {
+    font-size: clamp(2.1rem, 4.4vw, 3.2rem); line-height: 1.12; margin: 18px 0 14px;
+    color: var(--blue-dark); animation: fadeUp .9s .1s ease both;
+  }
+  .typing { color: var(--accent); font-weight: 700; }
+  .typing::after { content: "|"; margin-left: 3px; animation: blink 1s steps(2) infinite; }
+  .lead { font-size: 1.08rem; color: var(--muted); max-width: 620px; animation: fadeUp .9s .2s ease both; }
+  .cta {
+    display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px;
+    animation: fadeUp .9s .3s ease both;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px;
+    font-weight: 700; text-decoration: none; transition: transform .2s, box-shadow .2s;
+  }
+  .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 10px 22px -10px var(--blue); }
+  .btn-ghost { background: #fff; color: var(--blue-dark); border: 1px solid var(--line); }
+  .btn-wa { background: #25D366; color: #fff; box-shadow: 0 10px 22px -10px #25D366; }
+  .btn-mail { background: var(--blue); color: #fff; box-shadow: 0 10px 22px -10px var(--blue); }
+  .btn:hover { transform: translateY(-2px); }
 
-    /* En-tête */
-    header {
-      background: #fff;
-      border-bottom: 1px solid var(--bordure);
-      padding: 56px 0 40px;
-    }
+  .photo-wrap { position: relative; justify-self: start; width: min(340px, 100%); animation: fadeUp 1s .2s ease both; }
+  .photo-ring {
+    position: absolute; inset: -14px; border-radius: 36px;
+    border: 2px dashed #A9BEDD; animation: spin 24s linear infinite;
+  }
+  .photo {
+    width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 28px;
+    box-shadow: var(--shadow); border: 1px solid var(--line); animation: floatY 6s ease-in-out infinite;
+  }
+  .badge {
+    position: absolute; right: -10px; bottom: 24px; background: #fff; border-radius: 12px;
+    padding: 10px 14px; box-shadow: var(--shadow); font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; gap: 8px; animation: floatY 5s ease-in-out infinite reverse;
+  }
+  .pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); position: relative; }
+  .pulse::after {
+    content: ""; position: absolute; inset: -6px; border-radius: 50%;
+    border: 2px solid var(--accent); animation: ripple 1.8s ease-out infinite;
+  }
 
-    .hero {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      flex-wrap: wrap;
-    }
+  /* ---------- Titres et apparition ---------- */
+  .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--blue-dark); margin-bottom: 10px; }
+  .section-sub { color: var(--muted); max-width: 680px; margin-bottom: 42px; }
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
 
-    .hero img {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--bleu-clair);
-    }
+  /* ---------- À propos & chiffres clés ---------- */
+  .about p { color: var(--muted); margin-bottom: 14px; max-width: 800px; font-size: 1.02rem; }
+  .about p:first-child { color: var(--ink); font-weight: 600; font-size: 1.08rem; }
+  .kpi-band {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px;
+  }
+  @media (max-width: 800px) { .kpi-band { grid-template-columns: repeat(2, 1fr); } }
+  .kpi {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 18px;
+    text-align: center; transition: transform .3s, border-color .3s, box-shadow .3s;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .kpi:hover { transform: translateY(-5px); border-color: var(--accent); box-shadow: var(--shadow); }
+  .kpi .big { font-size: 2.2rem; font-weight: 800; color: var(--blue); line-height: 1; }
+  .kpi .big small { font-size: .9rem; font-weight: 700; color: var(--accent); }
+  .kpi .label { font-size: 13px; color: var(--muted); margin-top: 8px; font-weight: 600; }
+  .kpi .up {
+    display: inline-block; margin-top: auto; padding-top: 10px; font-size: 11px; font-weight: 700; color: var(--accent);
+  }
+  .kpi .up span {
+    display: inline-block; background: #E3F4EC; padding: 3px 9px; border-radius: 999px;
+    animation: bob 2.6s ease-in-out infinite;
+  }
 
-    .hero h1 {
-      font-size: 2rem;
-      color: var(--bleu);
-      margin-bottom: 8px;
-    }
+  /* ---------- Réalisations ---------- */
+  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  @media (max-width: 960px) { .projects { grid-template-columns: 1fr; } }
+  .project {
+    background: var(--card); border-radius: 20px; border: 1px solid var(--line); overflow: hidden;
+    transition: transform .3s, box-shadow .3s; display: flex; flex-direction: column;
+  }
+  .project:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .shot {
+    position: relative; width: 100%; aspect-ratio: 16 / 10; background: var(--blue-light);
+    border-bottom: 1px solid var(--line); display: grid; place-items: center; color: var(--blue);
+  }
+  .shot .i { width: 36px; height: 36px; opacity: .55; }
+  .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .project-head {
+    padding: 22px 24px; color: #fff;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+  }
+  .project-head.green { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); }
+  .project-head.orange { background: linear-gradient(135deg, var(--orange-soft), #7A430F); }
+  .project-head .kicker { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; opacity: .85; }
+  .project-head h3 { font-size: 1.3rem; margin-top: 4px; }
+  .project-body { padding: 20px 24px 24px; flex: 1; }
+  .project-body p { color: var(--muted); font-size: 15px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tag {
+    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: var(--blue-light); color: var(--blue);
+  }
+  .note { font-size: 12px; color: var(--muted); font-style: italic; margin-top: 18px; }
 
-    .hero p {
-      color: var(--gris);
-      font-size: 1.05rem;
-      max-width: 560px;
-    }
+  /* Chaîne animée sous chaque projet */
+  .pipeline {
+    display: flex; align-items: center; padding: 16px 18px; background: #FBFCFE;
+    border-top: 1px solid var(--line); margin-top: auto;
+  }
+  .pipe-node {
+    flex: 1; text-align: center; font-size: 11px; font-weight: 700; color: var(--muted);
+    padding: 8px 4px; border-radius: 10px; background: #fff; border: 1px solid var(--line);
+    position: relative; z-index: 1; animation: lit 4s ease-in-out infinite;
+  }
+  .pipe-node:nth-child(3) { animation-delay: 1s; }
+  .pipe-node:nth-child(5) { animation-delay: 2s; }
+  .pipe-node:nth-child(7) { animation-delay: 3s; }
+  .pipe-link { flex: 0 0 16px; height: 2px; background: var(--line); position: relative; overflow: hidden; }
+  .pipe-link::after {
+    content: ""; position: absolute; top: 0; left: -40%; width: 40%; height: 100%;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: flow 2.4s linear infinite;
+  }
+  @keyframes lit {
+    0%, 100% { border-color: var(--line); color: var(--muted); }
+    10%, 25% { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 4px rgba(46,125,91,.12); }
+  }
+  @keyframes flow { 0% { left: -40%; } 100% { left: 110%; } }
 
-    .accroche {
-      margin-top: 16px;
-      font-weight: 500;
-      color: var(--texte);
-    }
+  /* ---------- Outils (logos) ---------- */
+  .logo-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 16px;
+  }
+  .logo-item {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px 10px; text-align: center; transition: transform .25s, border-color .25s;
+  }
+  .logo-item:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .logo-item img {
+    width: 52px; height: 52px; margin: 0 auto 10px; object-fit: contain;
+  }
+  .logo-item figcaption { font-size: 13px; font-weight: 700; color: var(--blue-dark); }
 
-    .actions {
-      margin-top: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
+  /* ---------- Compétences ---------- */
+  .skills-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
+  @media (max-width: 860px) { .skills-wrap { grid-template-columns: 1fr; } }
+  .skills { display: grid; gap: 22px; }
+  .skill-row .top { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .bar-track { height: 9px; border-radius: 999px; background: #E3E9F2; overflow: hidden; }
+  .bar-fill {
+    height: 100%; width: 0; border-radius: 999px;
+    background: linear-gradient(90deg, #7FA6D9, var(--blue)); transition: width 1.4s cubic-bezier(.2,.8,.2,1);
+  }
+  .skill-group { margin-top: 30px; }
+  .skill-group h4 { font-size: 14px; color: var(--blue-dark); margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip {
+    background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 16px; font-size: 14px; font-weight: 600; transition: border-color .2s, transform .2s;
+  }
+  .chip:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .soft-chip { border-color: #C9E3D5; background: #F3FBF6; }
 
-    .bouton {
-      display: inline-block;
-      padding: 12px 22px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      border: 2px solid var(--bleu);
-      color: var(--bleu);
-      background: #fff;
-    }
+  /* Pipeline horizontal : données → API → entrepôt → analyse → décision */
+  .flow {
+    list-style: none; display: flex; align-items: stretch; gap: 10px; margin-top: 60px;
+    flex-wrap: nowrap;
+  }
+  .step {
+    flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px 12px; text-align: center; transition: transform .25s, border-color .25s;
+    opacity: 0; transform: translateY(12px);
+  }
+  .flow.in .step { opacity: 1; transform: none; transition: opacity .6s, transform .6s; }
+  .flow.in .step:nth-child(1) { transition-delay: .05s; }
+  .flow.in .step:nth-child(3) { transition-delay: .25s; }
+  .flow.in .step:nth-child(5) { transition-delay: .45s; }
+  .flow.in .step:nth-child(7) { transition-delay: .65s; }
+  .flow.in .step:nth-child(9) { transition-delay: .85s; }
+  .step:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .step-ico {
+    width: 44px; height: 44px; margin: 0 auto 10px; border-radius: 12px;
+    background: var(--blue-light); color: var(--blue); display: grid; place-items: center;
+  }
+  .step b { display: block; font-size: 13px; color: var(--blue-dark); }
+  .step small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .arrow {
+    flex: 0 0 auto; width: 22px; align-self: center; color: var(--accent);
+    animation: nudge 1.8s ease-in-out infinite;
+  }
+  .arrow:nth-child(4) { animation-delay: .3s; }
+  .arrow:nth-child(6) { animation-delay: .6s; }
+  .arrow:nth-child(8) { animation-delay: .9s; }
+  @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+  @media (max-width: 860px) {
+    .flow { flex-direction: column; }
+    .arrow { transform: rotate(90deg); width: 22px; height: 22px; margin: 0 auto; animation: nudgeV 1.8s ease-in-out infinite; }
+    @keyframes nudgeV { 0%, 100% { transform: rotate(90deg) translateX(0); } 50% { transform: rotate(90deg) translateX(4px); } }
+  }
 
-    .bouton.plein { background: var(--bleu); color: #fff; }
-    .bouton.whatsapp { background: var(--vert); border-color: var(--vert); color: #fff; }
+  /* ---------- Compétences personnelles ---------- */
+  .sub-title { font-size: 1.2rem; color: var(--blue-dark); margin: 56px 0 22px; display: flex; align-items: center; gap: 10px; }
+  .sub-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .soft-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-top: 10px; }
+  .soft {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+    transition: transform .25s, border-color .25s;
+  }
+  .soft:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .soft h4 { color: var(--blue-dark); font-size: 15px; margin-bottom: 4px; }
+  .soft p { color: var(--muted); font-size: 14px; }
 
-    .bouton small {
-      display: block;
-      font-weight: 400;
-      font-size: 0.85rem;
-      opacity: 0.85;
-    }
+  /* ---------- Expérience & formation ---------- */
+  .timeline { position: relative; display: grid; gap: 22px; padding-left: 26px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--line);
+  }
+  .tl-item { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; transition: border-color .3s, box-shadow .3s; }
+  .tl-item:hover { border-color: #A9BEDD; box-shadow: 0 12px 26px -18px rgba(20,40,72,.4); }
+  .tl-item::before {
+    content: ""; position: absolute; left: -26px; top: 26px; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--blue); border: 3px solid #fff; box-shadow: 0 0 0 2px var(--blue-light);
+  }
+  .tl-item .date { font-size: 13px; font-weight: 700; color: var(--accent); }
+  .tl-item h3 { font-size: 1.05rem; color: var(--blue-dark); }
+  .tl-item .org { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+  .tl-item ul { margin-top: 8px; margin-left: 18px; color: var(--muted); font-size: 14.5px; display: grid; gap: 6px; }
+  .tl-item ul li::marker { color: var(--accent); }
+  .tl-item.current { border-color: #B9DCC9; }
+  .tl-item.current .date::before {
+    content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); margin-right: 8px; animation: ripple 1.8s ease-out infinite;
+  }
 
-    /* Sections */
-    section {
-      padding: 48px 0;
-      border-bottom: 1px solid var(--bordure);
-    }
+  /* ---------- Entreprise : Coumba Multiservices ---------- */
+  .svc-head { display: flex; align-items: center; gap: 18px; margin-bottom: 10px; flex-wrap: wrap; }
+  .cm-mark {
+    width: 64px; height: 64px; border-radius: 16px; background: linear-gradient(135deg, var(--blue), #1B66B5);
+    color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 24px; letter-spacing: 1px;
+    position: relative; box-shadow: 0 12px 24px -12px var(--blue); flex: 0 0 auto;
+  }
+  .cm-mark::after {
+    content: ""; position: absolute; inset: -6px; border-radius: 22px; border: 2px solid var(--accent);
+    border-left-color: transparent; border-bottom-color: transparent; animation: spin 6s linear infinite;
+  }
+  .svc-name b { display: block; font-size: 1.5rem; color: var(--blue-dark); letter-spacing: .5px; line-height: 1.1; }
+  .svc-name span { font-size: 1rem; font-weight: 800; color: var(--accent); letter-spacing: 1px; }
+  .slogan { font-style: italic; font-weight: 700; color: var(--blue); font-size: 1.02rem; margin-bottom: 26px; }
 
-    section:last-of-type { border-bottom: none; }
+  .banner {
+    display: flex; align-items: center; gap: 22px; padding: 22px 26px; margin-bottom: 26px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-dark)); color: #fff; border-radius: 18px;
+    box-shadow: 0 16px 30px -18px var(--accent-dark); overflow: hidden; position: relative;
+  }
+  .banner::before {
+    content: ""; position: absolute; top: -40%; left: -30%; width: 40%; height: 180%;
+    background: rgba(255,255,255,.14); transform: rotate(20deg); animation: sheen 4s ease-in-out infinite;
+  }
+  .banner .rocket {
+    width: 52px; height: 52px; flex: 0 0 auto; border-radius: 14px; background: rgba(255,255,255,.16);
+    display: grid; place-items: center; animation: bob 2.4s ease-in-out infinite;
+  }
+  .banner .rocket .i { width: 28px; height: 28px; }
+  .banner h3 { font-size: 1.25rem; margin-bottom: 4px; }
+  .banner p { font-size: 14px; opacity: .95; }
+  @keyframes sheen { 0%, 100% { left: -30%; } 50% { left: 110%; } }
+  @keyframes bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-6deg); } }
 
-    h2 {
-      font-size: 1.5rem;
-      color: var(--bleu);
-      margin-bottom: 20px;
-    }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+  @media (max-width: 900px) { .svc-grid { grid-template-columns: 1fr; } }
+  .svc {
+    background: var(--card); border-radius: 20px; padding: 26px 24px; border: 2px solid var(--c);
+    transition: transform .3s, box-shadow .3s; position: relative; display: flex; flex-direction: column;
+  }
+  .svc:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .svc.blue { --c: var(--blue); }
+  .svc.green { --c: var(--accent); }
+  .svc.orange { --c: var(--orange-soft); }
+  .svc h3 { font-size: 1.12rem; color: var(--c); margin: 8px 0 14px; }
+  .svc ul { list-style: none; display: grid; gap: 10px; flex: 1; align-content: start; }
+  .svc li {
+    display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; font-weight: 600; color: var(--ink);
+    opacity: 0; transform: translateX(-12px); transition: opacity .5s, transform .5s;
+  }
+  .svc.in li { opacity: 1; transform: none; }
+  .svc.in li:nth-child(1) { transition-delay: .1s; }
+  .svc.in li:nth-child(2) { transition-delay: .25s; }
+  .svc.in li:nth-child(3) { transition-delay: .4s; }
+  .svc.in li:nth-child(4) { transition-delay: .55s; }
+  .svc li::before {
+    content: ""; flex: 0 0 22px; height: 22px; border-radius: 50%; background-color: var(--c);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+    background-position: center; background-size: 13px; background-repeat: no-repeat; margin-top: 1px;
+  }
 
-    h3 {
-      font-size: 1.1rem;
-      color: var(--texte);
-      margin-bottom: 8px;
-    }
+  /* Avatars animés (SVG + CSS, sans image) */
+  .avatar { width: 116px; height: 116px; margin: -70px 0 0 0; display: block; position: relative; z-index: 1; }
+  .avatar .head { fill: #C68642; }
+  .avatar .hair { fill: #2A1D14; }
+  .avatar .body { fill: var(--c); }
+  .avatar .eye { fill: #2A1D14; }
+  .avatar .idle { animation: bob 3.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+  .avatar .tool { transform-origin: 70px 66px; transform-box: view-box; animation: wrench 1.6s ease-in-out infinite; }
+  .avatar .bar { transform-box: fill-box; transform-origin: bottom; animation: grow 2.4s ease-in-out infinite; }
+  .avatar .bar:nth-child(2) { animation-delay: .4s; }
+  .avatar .bar:nth-child(3) { animation-delay: .8s; }
+  .avatar .item { animation: drop 2.2s ease-in-out infinite; }
+  .avatar .item:nth-child(2) { animation-delay: .6s; }
+  .avatar .blink { animation: blink 4s infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes wrench { 0%, 100% { transform: rotate(-15deg); } 50% { transform: rotate(25deg); } }
+  @keyframes grow { 0%, 100% { transform: scaleY(.5); } 50% { transform: scaleY(1); } }
+  @keyframes drop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
 
-    /* Grille d'outils */
-    .outils {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-      gap: 16px;
-    }
+  .modes { display: flex; flex-wrap: wrap; gap: 14px; margin: 30px 0; }
+  .mode {
+    display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 14px;
+    background: #fff; border: 1px solid var(--line); font-weight: 700; color: var(--blue-dark);
+    transition: transform .25s, border-color .25s;
+  }
+  .mode:hover { transform: translateY(-3px); border-color: var(--blue); }
+  .mode .i { color: var(--accent); }
 
-    .outil {
-      background: #fff;
-      border: 1px solid var(--bordure);
-      border-radius: 12px;
-      padding: 16px 8px;
-      text-align: center;
-    }
+  .contact-bar {
+    display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 0; border-radius: 18px; overflow: hidden;
+    background: var(--blue-dark); color: #fff; box-shadow: var(--shadow);
+  }
+  @media (max-width: 800px) { .contact-bar { grid-template-columns: 1fr; } }
+  .cb-cell { padding: 22px 24px; border-right: 1px solid rgba(255,255,255,.15); }
+  .cb-cell:last-child { border-right: none; }
+  .cb-cell small { display: block; font-size: 12px; opacity: .8; }
+  .cb-cell strong { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; letter-spacing: .5px; margin-top: 4px; }
+  .cb-cell .i { width: 20px; height: 20px; }
+  .cb-cell a { color: #fff; text-decoration: none; font-weight: 700; }
+  .cb-cell a:hover { text-decoration: underline; }
+  .cb-cell .small-val { font-size: 1rem; }
 
-    .outil img {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 8px;
-      object-fit: contain;
-    }
+  /* Bandeau défilant : deux copies, la seconde masquée aux lecteurs d'écran */
+  .delivery {
+    margin-top: 26px; overflow: hidden; border-radius: 16px; background: var(--accent);
+    color: #fff; padding: 16px 0; position: relative; display: flex; align-items: center;
+  }
+  .track { display: flex; width: max-content; animation: marquee 22s linear infinite; }
+  .track-group { display: flex; flex: 0 0 auto; }
+  .track span { padding: 0 26px; font-weight: 800; white-space: nowrap; font-size: 14px; letter-spacing: .5px; }
+  .track span.sep { color: #CFF5DD; padding: 0 4px; }
+  .delivery .truck {
+    position: absolute; top: 50%; right: 14px; transform: translateY(-50%);
+    background: rgba(255,255,255,.18); padding: 6px 10px; border-radius: 10px; display: grid; place-items: center;
+    z-index: 2;
+  }
+  .delivery .truck .i { width: 22px; height: 22px; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-    .outil span {
-      font-size: 0.9rem;
-      color: var(--texte);
-    }
+  /* ---------- Contact ---------- */
+  .contact-grid { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 26px; }
+  .btn .i { width: 18px; height: 18px; }
+  .contact-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 20px;
+    text-decoration: none; color: var(--ink); font-weight: 600; min-width: 220px;
+    transition: transform .2s, border-color .2s; display: inline-flex; flex-direction: column;
+  }
+  .contact-card:hover { transform: translateY(-3px); border-color: var(--blue); }
+  .contact-card .label-line { display: flex; align-items: center; gap: 8px; }
+  .contact-card .i { color: var(--accent); width: 18px; height: 18px; }
+  .contact-card small { display: block; color: var(--muted); font-weight: 400; font-size: 12px; }
+  .contact-phone { margin-top: 22px; font-size: 13px; color: var(--muted); }
 
-    /* Projets */
-    .projets {
-      display: grid;
-      gap: 28px;
-    }
+  footer {
+    padding: 34px 0; color: var(--muted); font-size: 14px;
+    border-top: 1px solid var(--line); background: #fff;
+  }
+  footer .wrap { text-align: left; }
 
-    .projet {
-      background: #fff;
-      border: 1px solid var(--bordure);
-      border-radius: 14px;
-      overflow: hidden;
-    }
+  /* ---------- Animations ---------- */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @keyframes ripple { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(2.2); opacity: 0; } }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
-    .projet img {
-      width: 100%;
-      height: auto;
-      border-bottom: 1px solid var(--bordure);
-    }
-
-    .projet-corps { padding: 20px 24px 24px; }
-
-    .projet-corps p { color: var(--gris); margin-bottom: 8px; }
-
-    .projet-corps .resultat {
-      color: var(--texte);
-      font-weight: 500;
-    }
-
-    .tags {
-      margin-top: 12px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tags span {
-      background: var(--bleu-clair);
-      color: var(--bleu);
-      font-size: 0.8rem;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    /* Contact */
-    .contact p { color: var(--gris); margin-bottom: 20px; }
-
-    .coordonnees {
-      margin-top: 24px;
-      color: var(--gris);
-      font-size: 0.95rem;
-    }
-
-    footer {
-      background: #fff;
-      border-top: 1px solid var(--bordure);
-      padding: 24px 0;
-      color: var(--gris);
-      font-size: 0.9rem;
-    }
-
-    /* Animation légère, désactivée si l'utilisateur réduit les animations */
-    @keyframes flottement {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-
-    .hero img.anime { animation: flottement 4s ease-in-out infinite; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero img.anime { animation: none; }
-    }
-
-    @media (max-width: 600px) {
-      .hero h1 { font-size: 1.6rem; }
-      section { padding: 36px 0; }
-    }
-  </style>
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal, .flow .step { opacity: 1; transform: none; }
+    .svc li { opacity: 1; transform: none; }
+  }
+</style>
 </head>
 <body>
 
-  <header>
-    <div class="conteneur hero">
-      <img src="assets/ma_photo.png" alt="Photo de Cheikh Abdoulaye Fall Thiam" class="anime" width="140" height="140">
+<nav>
+  <div class="logo">Cheikh <span>AFT</span></div>
+  <ul>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#realisations">Réalisations</a></li>
+    <li><a href="#outils">Outils</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#experience">Expérience</a></li>
+    <li><a href="#entreprise">Entreprise</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ============ ACCUEIL ============ -->
+<header class="hero" id="accueil">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Foundiougne, Sénégal</span>
+      <h1>Cheikh Abdoulaye Fall Thiam<br><span class="typing" id="typed"></span></h1>
+      <p class="lead">À la croisée de la statistique, de l'informatique et du numérique, je m'appuie sur la polyvalence et l'analyse pour comprendre les problématiques, concevoir des solutions adaptées et faire du numérique un levier d'amélioration, d'efficacité et de prise de décision.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#realisations">Voir mes réalisations
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        <a class="btn btn-ghost" href="#contact">Me contacter</a>
+      </div>
+    </div>
+    <div class="photo-wrap">
+      <div class="photo-ring"></div>
+      <img class="photo" src="assets/ma_photo.png" alt="Portrait de Cheikh Abdoulaye Fall Thiam">
+      <div class="badge"><span class="pulse"></span> Master 2 SID · UADB</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ À PROPOS & CHIFFRES CLÉS ============ -->
+<section id="apropos">
+  <div class="wrap reveal">
+    <h2 class="section-title">À propos de moi</h2>
+    <div class="about">
+      <p>Formé en Statistique et Informatique Décisionnelle, mon profil associe analyse statistique, développement informatique et digitalisation des processus. Je m'intéresse particulièrement à l'exploitation des données, à l'automatisation et à la conception d'outils facilitant les opérations et la prise de décision.</p>
+      <p>Depuis août 2025, j'ai exercé en tant que Technicien Supérieur en Informatique au Service Régional de la SEN-CSU de Fatick, dans le cadre d'une prestation via AFRI RH. J'y ai conçu et développé plusieurs outils, notamment CSU Analytics, DataHub et une plateforme de traçabilité, tout en assurant la maintenance du parc informatique, le support technique, le traitement des bases de données et la production des cartes des bénéficiaires.</p>
+    </div>
+
+    <div class="kpi-band">
+      <div class="kpi">
+        <div class="big"><span data-count="34">34</span><small>+</small></div>
+        <div class="label">utilisateurs accompagnés</div>
+        <span class="up"><span>↗ en hausse</span></span>
+      </div>
+      <div class="kpi">
+        <div class="big"><span data-count="18">18</span><small>+ Go</small></div>
+        <div class="label">de données archivées</div>
+        <span class="up"><span>↗ en hausse</span></span>
+      </div>
+      <div class="kpi">
+        <div class="big"><span data-count="20">20</span><small>+</small></div>
+        <div class="label">projets de collecte synchronisés</div>
+        <span class="up"><span>↗ en hausse</span></span>
+      </div>
+      <div class="kpi">
+        <div class="big"><span data-count="3">3</span></div>
+        <div class="label">solutions numériques développées</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RÉALISATIONS ============ -->
+<section id="realisations" style="padding-top:0;">
+  <div class="wrap reveal">
+    <h2 class="section-title">Réalisations</h2>
+    <p class="section-sub">Trois solutions numériques développées : un service régional digitalisé, une analyse des données et statistiques depuis l'API Kobo, et un archivage de données.</p>
+    <div class="projects">
+
+      <article class="project">
+        <div class="shot">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          <img src="assets/csu_analytics.png" alt="Capture d'écran de CSU Analytics" onerror="this.remove()">
+        </div>
+        <div class="project-head">
+          <div class="kicker">Analyse des données et statistiques depuis l'API Kobo (application web)</div>
+          <h3>CSU Analytics</h3>
+        </div>
+        <div class="project-body">
+          <p>Analyse des enrôlements et calcul automatique des indicateurs à partir des formulaires KoboToolbox, avec tableaux de bord pour le suivi.</p>
+          <div class="tags"><span class="tag">KoboToolbox API</span><span class="tag">Statistiques</span><span class="tag">Tableaux de bord</span></div>
+        </div>
+        <div class="pipeline">
+          <div class="pipe-node">API Kobo</div><div class="pipe-link"></div>
+          <div class="pipe-node">Traitement</div><div class="pipe-link"></div>
+          <div class="pipe-node">Indicateurs</div><div class="pipe-link"></div>
+          <div class="pipe-node">Tableau de bord</div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="shot">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+          <img src="assets/sen_csu_datahub.png" alt="Capture d'écran de SEN-CSU DataHub" onerror="this.remove()">
+        </div>
+        <div class="project-head green">
+          <div class="kicker">Archivage de données (logiciel Windows)</div>
+          <h3>SEN-CSU DataHub</h3>
+        </div>
+        <div class="project-body">
+          <p>Archivage local et sécurisé des données et médias KoboToolbox. Le volume archivé ne cesse de croître : plus de 18 Go aujourd'hui, et il augmente à chaque synchronisation.</p>
+          <div class="tags"><span class="tag">Windows</span><span class="tag">Archivage</span><span class="tag">Synchronisation</span></div>
+        </div>
+        <div class="pipeline">
+          <div class="pipe-node">Synchronisation</div><div class="pipe-link"></div>
+          <div class="pipe-node">Archive locale</div><div class="pipe-link"></div>
+          <div class="pipe-node">Contrôle</div><div class="pipe-link"></div>
+          <div class="pipe-node">Export</div>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="shot">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M9 20V9"/></svg>
+          <img src="assets/sr_digital.png" alt="Capture d'écran de SR Digital" onerror="this.remove()">
+        </div>
+        <div class="project-head orange">
+          <div class="kicker">Service régional digitalisé (application web)</div>
+          <h3>SR Digital</h3>
+        </div>
+        <div class="project-body">
+          <p>Plateforme interne de traçabilité développée avec Google Apps Script : suivi des tâches, des décharges et des remises.</p>
+          <div class="tags"><span class="tag">Google Apps Script</span><span class="tag">Traçabilité</span><span class="tag">Décharges</span></div>
+        </div>
+        <div class="pipeline">
+          <div class="pipe-node">Tâche</div><div class="pipe-link"></div>
+          <div class="pipe-node">Décharge</div><div class="pipe-link"></div>
+          <div class="pipe-node">Suivi</div><div class="pipe-link"></div>
+          <div class="pipe-node">Archive</div>
+        </div>
+      </article>
+
+    </div>
+    <p class="note">Réalisations menées dans un cadre professionnel.</p>
+  </div>
+</section>
+
+<!-- ============ OUTILS (LOGOS) ============ -->
+<section id="outils" style="padding-top:0;">
+  <div class="wrap reveal">
+    <h2 class="section-title">Outils maîtrisés</h2>
+    <p class="section-sub">Les outils que j'utilise dans mes projets, de la collecte à la visualisation.</p>
+    <div class="logo-grid">
+      <figure class="logo-item">
+        <img src="assets/python.png" alt="Logo Python" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>Python</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/sql.png" alt="Logo SQL" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>SQL</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/powerbi.png" alt="Logo Power BI" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>Power BI</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/bigquery.png" alt="Logo Google BigQuery" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>BigQuery</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/looker.png" alt="Logo Looker Studio" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>Looker Studio</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/spark.png" alt="Logo Apache Spark" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>Apache Spark</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/kobotoolbox.png" alt="Logo KoboToolbox" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>KoboToolbox</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/apps_script.png" alt="Logo Google Apps Script" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>Apps Script</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/sheets.png" alt="Logo Google Sheets" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>Google Sheets</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/linux.png" alt="Logo Linux" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>Linux</figcaption>
+      </figure>
+      <figure class="logo-item">
+        <img src="assets/git.png" alt="Logo Git" width="52" height="52" loading="lazy" onerror="this.remove()">
+        <figcaption>Git / GitHub</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPÉTENCES ============ -->
+<section id="competences" style="padding-top:0;">
+  <div class="wrap reveal">
+    <h2 class="section-title">Compétences</h2>
+    <p class="section-sub">Ce que je pratique au quotidien, de la collecte de données à la décision, en passant par le support aux utilisateurs.</p>
+    <div class="skills-wrap">
       <div>
-        <h1>Cheikh Abdoulaye Fall Thiam</h1>
-        <p>Technicien supérieur en informatique et étudiant en Master 1 Statistique et Informatique Décisionnelle à l'Université Alioune Diop de Bambey.</p>
-        <p class="accroche">Je conçois des outils de collecte et des tableaux de bord pour le suivi de projets sociaux. [À compléter : une phrase qui vous décrit en une ligne]</p>
-        <div class="actions">
-          <a class="bouton plein" href="assets/CV_Cheikh_Abdoulaye_Fall_Thiam.pdf" download>Télécharger le CV<small>Format PDF</small></a>
+        <div class="skills" id="skillBars">
+          <div class="skill-row"><div class="top"><span>KoboToolbox et XLSForm</span><span>Avancé</span></div><div class="bar-track"><div class="bar-fill" data-w="85"></div></div></div>
+          <div class="skill-row"><div class="top"><span>Python</span><span>Avancé</span></div><div class="bar-track"><div class="bar-fill" data-w="80"></div></div></div>
+          <div class="skill-row"><div class="top"><span>SQL et PostgreSQL</span><span>Avancé</span></div><div class="bar-track"><div class="bar-fill" data-w="78"></div></div></div>
+          <div class="skill-row"><div class="top"><span>Django</span><span>Intermédiaire</span></div><div class="bar-track"><div class="bar-fill" data-w="70"></div></div></div>
+          <div class="skill-row"><div class="top"><span>Power BI et tableaux de bord</span><span>Intermédiaire</span></div><div class="bar-track"><div class="bar-fill" data-w="72"></div></div></div>
+          <div class="skill-row"><div class="top"><span>R et statistiques</span><span>Intermédiaire</span></div><div class="bar-track"><div class="bar-fill" data-w="68"></div></div></div>
         </div>
       </div>
-    </div>
-  </header>
 
-  <section>
-    <div class="conteneur">
-      <h2>Outils</h2>
-      <div class="outils">
-        <div class="outil">
-          <img src="assets/python.png" alt="Logo Python" width="48" height="48">
-          <span>Python</span>
-        </div>
-        <div class="outil">
-          <img src="assets/sql.png" alt="Logo SQL" width="48" height="48">
-          <span>SQL</span>
-        </div>
-        <div class="outil">
-          <img src="assets/powerbi.png" alt="Logo Power BI" width="48" height="48">
-          <span>Power BI</span>
-        </div>
-        <div class="outil">
-          <img src="assets/bigquery.png" alt="Logo Google BigQuery" width="48" height="48">
-          <span>BigQuery</span>
-        </div>
-        <div class="outil">
-          <img src="assets/looker.png" alt="Logo Looker Studio" width="48" height="48">
-          <span>Looker Studio</span>
-        </div>
-        <div class="outil">
-          <img src="assets/spark.png" alt="Logo Apache Spark" width="48" height="48">
-          <span>Apache Spark</span>
-        </div>
-        <div class="outil">
-          <img src="assets/kobotoolbox.png" alt="Logo KoboToolbox" width="48" height="48">
-          <span>KoboToolbox</span>
-        </div>
-        <div class="outil">
-          <img src="assets/apps_script.png" alt="Logo Google Apps Script" width="48" height="48">
-          <span>Apps Script</span>
-        </div>
-        <div class="outil">
-          <img src="assets/sheets.png" alt="Logo Google Sheets" width="48" height="48">
-          <span>Google Sheets</span>
-        </div>
-        <div class="outil">
-          <img src="assets/linux.png" alt="Logo Linux" width="48" height="48">
-          <span>Linux</span>
-        </div>
-        <div class="outil">
-          <img src="assets/git.png" alt="Logo Git" width="48" height="48">
-          <span>Git / GitHub</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="conteneur">
-      <h2>Projets</h2>
-      <div class="projets">
-
-        <article class="projet">
-          <img src="assets/csu_analytics.png" alt="Capture de l'application de statistiques automatiques des projets SEN-CSU" width="960" height="540" loading="lazy">
-          <div class="projet-corps">
-            <h3>Application de statistiques des projets SEN-CSU</h3>
-            <p>[À compléter : le problème de départ, en une phrase.]</p>
-            <p class="resultat">[À compléter : votre rôle et le résultat obtenu.]</p>
-            <div class="tags"><span>Python</span><span>KoboToolbox</span><span>Statistiques</span></div>
+      <div>
+        <div class="skill-group" style="margin-top:0;">
+          <h4>Collecte et gestion de données</h4>
+          <div class="chips">
+            <span class="chip">Formulaires complexes (KoboToolbox, XLSForm)</span>
+            <span class="chip">Synchronisation et intégration via API</span>
+            <span class="chip">Gestion de projets de collecte</span>
           </div>
-        </article>
-
-        <article class="projet">
-          <img src="assets/sen_csu_datahub.png" alt="Capture du logiciel SEN-CSU DataHub V1 d'archivage local des données KoboToolbox" width="960" height="540" loading="lazy">
-          <div class="projet-corps">
-            <h3>SEN-CSU DataHub V1</h3>
-            <p>Logiciel Windows d'archivage local des données collectées avec KoboToolbox, destiné aux Services Régionaux.</p>
-            <p class="resultat">[À compléter : ce que l'outil permet concrètement aux utilisateurs.]</p>
-            <div class="tags"><span>Windows</span><span>KoboToolbox</span><span>Archivage</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Développement et digitalisation</h4>
+          <div class="chips">
+            <span class="chip">Applications web</span>
+            <span class="chip">Logiciels Windows</span>
+            <span class="chip">Google Apps Script</span>
+            <span class="chip">Automatisation de processus métier</span>
           </div>
-        </article>
-
-        <article class="projet">
-          <img src="assets/sr_digital.png" alt="Capture de la plateforme SR DIGITAL, interface Google Sheets et Apps Script" width="960" height="540" loading="lazy">
-          <div class="projet-corps">
-            <h3>SR DIGITAL</h3>
-            <p>Plateforme interne du Service Régional SEN-CSU pour la gestion des tâches, des décharges et de l'alternance.</p>
-            <p class="resultat">[À compléter : le gain concret pour l'équipe.]</p>
-            <div class="tags"><span>Google Apps Script</span><span>Google Sheets</span></div>
+        </div>
+        <div class="skill-group">
+          <h4>Support et maintenance informatique</h4>
+          <div class="chips">
+            <span class="chip">Support N1 et N2</span>
+            <span class="chip">Diagnostic et résolution d'incidents</span>
+            <span class="chip">Installation et configuration</span>
+            <span class="chip">Maintenance du parc informatique</span>
+            <span class="chip">Câblage de réseaux locaux</span>
+            <span class="chip">Configuration de terminaux télécoms</span>
           </div>
-        </article>
-
+        </div>
+        <div class="skill-group">
+          <h4>Données et bases de données</h4>
+          <div class="chips">
+            <span class="chip">Excel</span>
+            <span class="chip">Traitement et analyse statistique</span>
+            <span class="chip">Tableaux de bord et graphiques</span>
+            <span class="chip">Conception et interrogation de bases de données</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h4>Gestion et coordination</h4>
+          <div class="chips">
+            <span class="chip">Supervision d'équipes</span>
+            <span class="chip">Contrôle qualité des données</span>
+            <span class="chip">Suivi opérationnel des projets</span>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
 
-  <section class="contact">
-    <div class="conteneur">
-      <h2>Me contacter</h2>
-      <p>Pour une mission, un stage, un poste ou une collaboration, écrivez-moi ou appelez-moi.</p>
-      <div class="actions">
-        <a class="bouton plein" href="mailto:layet07@gmail.com">Envoyer un e-mail</a>
-        <a class="bouton whatsapp" href="https://wa.me/221778374145" target="_blank" rel="noopener">Écrire sur WhatsApp</a>
-        <a class="bouton" href="assets/CV_Cheikh_Abdoulaye_Fall_Thiam.pdf" download>Télécharger le CV<small>Format PDF</small></a>
+    <!-- Pipeline : Données → API → Entrepôt → Analyse → Décision -->
+    <ol class="flow reveal" aria-label="Chaîne de traitement des données">
+      <li class="step">
+        <span class="step-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/></svg></span>
+        <b>Données</b><small>Formulaires de collecte</small>
+      </li>
+      <li class="arrow" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+      <li class="step">
+        <span class="step-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
+        <b>API Kobo</b><small>Synchronisation</small>
+      </li>
+      <li class="arrow" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+      <li class="step">
+        <span class="step-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg></span>
+        <b>Entrepôt</b><small>Archive structurée</small>
+      </li>
+      <li class="arrow" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+      <li class="step">
+        <span class="step-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+        <b>Analyse</b><small>Indicateurs</small>
+      </li>
+      <li class="arrow" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></li>
+      <li class="step">
+        <span class="step-ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
+        <b>Décision</b><small>Tableau de bord</small>
+      </li>
+    </ol>
+
+    <h3 class="sub-title">Compétences personnelles</h3>
+    <div class="soft-grid">
+      <div class="soft"><h4>Rigueur</h4><p>Vérifier les données, contrôler la qualité et ne rien laisser au hasard.</p></div>
+      <div class="soft"><h4>Autonomie</h4><p>Prendre en charge un incident ou un projet de bout en bout.</p></div>
+      <div class="soft"><h4>Orientation solution</h4><p>Partir du besoin réel des équipes pour concevoir un outil qui sert.</p></div>
+      <div class="soft"><h4>Adaptabilité</h4><p>Passer de la maintenance au développement, puis à la supervision, sans perdre le fil.</p></div>
+      <div class="soft"><h4>Pédagogie</h4><p>Former et accompagner : tuteur en algorithmique et programmation, support aux utilisateurs.</p></div>
+      <div class="soft"><h4>Travail en équipe</h4><p>Superviser des enquêteurs et coordonner des activités sur le terrain.</p></div>
+    </div>
+    <div class="chips" style="margin-top:18px;">
+      <span class="chip soft-chip">Esprit d'analyse</span>
+      <span class="chip soft-chip">Communication avec les utilisateurs</span>
+      <span class="chip soft-chip">Gestion des priorités</span>
+      <span class="chip soft-chip">Apprentissage continu</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPÉRIENCE ============ -->
+<section id="experience" style="padding-top:0;">
+  <div class="wrap reveal">
+    <h2 class="section-title">Expérience professionnelle</h2>
+    <p class="section-sub">Des postes en informatique, en collecte de données et en supervision.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="date">Août 2025 – juillet 2026</div>
+        <h3>Technicien supérieur en informatique</h3>
+        <div class="org">SEN-CSU, service régional de Fatick (prestation via AFRI RH)</div>
+        <ul>
+          <li>Gestion du système informatique du Programme de Couverture Sanitaire Universelle au service régional de Fatick.</li>
+          <li>Conception et développement de CSU Analytics (analyse des enrôlements) et de DataHub (archivage sécurisé des données KoboToolbox).</li>
+          <li>Gestion et synchronisation de plus de 20 projets de collecte, avec une archive qui grandit à chaque synchronisation.</li>
+          <li>Développement d'une plateforme interne de traçabilité avec Google Apps Script.</li>
+          <li>Traitement mensuel des bases de données, production des cartes des bénéficiaires (imprimante Saory) et reporting mensuel.</li>
+          <li>Création de tableaux de bord pour le suivi des activités.</li>
+          <li>Formation des utilisateurs et support technique et fonctionnel aux équipes.</li>
+          <li>Support Windows et suite MS Office, maintenance des équipements informatiques, résolution des incidents sur les outils numériques (assistance N1/N2).</li>
+          <li>Installation et paramétrage de terminaux télécoms (modem, clé Wi-Fi, routeur ADSL).</li>
+          <li>Rapport d'activité mensuel et suivi de l'utilisation du système, avec appui aux prestataires dans l'utilisation des outils informatiques.</li>
+          <li>Exécution des tâches confiées par la Direction des systèmes d'information (DSI) de l'agence.</li>
+        </ul>
       </div>
-      <p class="coordonnees">
-        Téléphone : +221 77 837 41 45 · +221 76 550 39 08<br>
-        E-mail : layet07@gmail.com
-      </p>
+      <div class="tl-item">
+        <div class="date">Juillet 2026</div>
+        <h3>Superviseur départemental d'enquête</h3>
+        <div class="org">Institut BDA</div>
+        <ul>
+          <li>Supervision de 14 enquêteurs sur le terrain.</li>
+          <li>Contrôle qualité des données et reporting quotidien.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="date">Mars – juillet 2025</div>
+        <h3>Stagiaire en digitalisation</h3>
+        <div class="org">SAED, Saint-Louis</div>
+        <ul><li>Développement d'une application web de suivi de campagne agricole.</li></ul>
+      </div>
+      <div class="tl-item">
+        <div class="date">Août – octobre 2024</div>
+        <h3>Stagiaire en informatique</h3>
+        <div class="org">Centre d'Interprétation de Toubacouta</div>
+        <ul><li>Conception de base de données, maintenance informatique et câblage réseau.</li></ul>
+      </div>
+      <div class="tl-item">
+        <div class="date">Activité d'enseignement</div>
+        <h3>Tuteur en algorithmique et programmation</h3>
+        <div class="org">UIDT et UADB</div>
+        <ul><li>Accompagnement d'étudiants en algorithmique et programmation.</li></ul>
+      </div>
     </div>
-  </section>
 
-  <footer>
-    <div class="conteneur">
-      Cheikh Abdoulaye Fall Thiam · Foundiougne, Sénégal · © 2026
+    <h3 class="sub-title">Formation</h3>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="date">2026 – 2027</div>
+        <h3>Master 2 Statistique et Informatique Décisionnelle</h3>
+        <div class="org">Université Alioune Diop de Bambey (UADB), en cours</div>
+      </div>
+      <div class="tl-item">
+        <div class="date">2025 – 2026</div>
+        <h3>Master 1 Statistique et Informatique Décisionnelle</h3>
+        <div class="org">Université Alioune Diop de Bambey (UADB)</div>
+      </div>
+      <div class="tl-item">
+        <div class="date">2022 – 2025</div>
+        <h3>Licence Statistique et Informatique Décisionnelle</h3>
+        <div class="org">UADB, mention très bien</div>
+      </div>
+      <div class="tl-item">
+        <div class="date">2019 – 2022</div>
+        <h3>Licence 1 et 2 Mathématiques-Informatique</h3>
+        <div class="org">Université de Thiès</div>
+      </div>
+      <div class="tl-item">
+        <div class="date">2019</div>
+        <h3>Baccalauréat S2</h3>
+        <div class="org">Lycée de Foundiougne</div>
+      </div>
     </div>
-  </footer>
 
+    <h3 class="sub-title">Langues</h3>
+    <div class="soft-grid">
+      <div class="soft"><h4>Français</h4><p>Courant</p></div>
+      <div class="soft"><h4>Anglais</h4><p>Intermédiaire</p></div>
+      <div class="soft"><h4>Wolof et Sérère</h4><p>Langue maternelle</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ENTREPRISE : COUMBA MULTISERVICES ============ -->
+<section id="entreprise" style="padding-top:0;">
+  <div class="wrap reveal">
+    <h2 class="section-title">Mon entreprise</h2>
+    <div class="svc-head">
+      <div class="cm-mark">CM</div>
+      <div class="svc-name"><b>COUMBA</b><span>MULTISERVICES</span></div>
+    </div>
+    <p class="slogan">L'informatique et le numérique au service de votre performance.</p>
+
+    <div class="banner">
+      <div class="rocket">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+      </div>
+      <div>
+        <h3>Développement de solutions numériques</h3>
+        <p>Conception de solutions numériques adaptées à vos besoins pour digitaliser, simplifier et automatiser vos activités.</p>
+      </div>
+    </div>
+
+    <div class="svc-grid">
+      <article class="svc blue">
+        <svg class="avatar" viewBox="0 0 120 120" aria-hidden="true">
+          <g class="idle">
+            <circle class="body" cx="60" cy="98" r="22"/>
+            <circle class="head" cx="60" cy="48" r="24"/>
+            <path class="hair" d="M36 44 Q60 14 84 44 Q72 32 60 34 Q48 32 36 44Z"/>
+            <rect class="body" x="50" y="70" width="20" height="10" rx="3"/>
+            <circle class="eye blink" cx="51" cy="50" r="2.4"/>
+            <circle class="eye blink" cx="69" cy="50" r="2.4"/>
+            <path d="M52 60 Q60 66 68 60" fill="none" stroke="#2A1D14" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <g class="tool">
+            <path d="M80 60 l10 -10 a6 6 0 0 1 8 8 l-10 10z" fill="#9AA5B1"/>
+            <rect x="74" y="66" width="6" height="22" rx="2" fill="#5B6578"/>
+          </g>
+        </svg>
+        <h3>Maintenance informatique</h3>
+        <ul>
+          <li>Dépannage informatique</li>
+          <li>Installation Windows et logiciels</li>
+          <li>Support utilisateurs</li>
+          <li>Câblage réseau local</li>
+        </ul>
+      </article>
+
+      <article class="svc green">
+        <svg class="avatar" viewBox="0 0 120 120" aria-hidden="true">
+          <g class="idle">
+            <circle class="body" cx="60" cy="98" r="22"/>
+            <circle class="head" cx="60" cy="48" r="24"/>
+            <path class="hair" d="M36 44 Q60 14 84 44 Q72 32 60 34 Q48 32 36 44Z"/>
+            <rect class="body" x="50" y="70" width="20" height="10" rx="3"/>
+            <circle class="eye blink" cx="51" cy="50" r="2.4"/>
+            <circle class="eye blink" cx="69" cy="50" r="2.4"/>
+            <path d="M52 60 Q60 66 68 60" fill="none" stroke="#2A1D14" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <g>
+            <rect class="bar" x="18" y="82" width="10" height="22" rx="2" fill="#2E7D5B"/>
+            <rect class="bar" x="32" y="74" width="10" height="30" rx="2" fill="#7CC79A"/>
+            <rect class="bar" x="46" y="66" width="10" height="38" rx="2" fill="#2E7D5B"/>
+          </g>
+        </svg>
+        <h3>Données &amp; Collecte</h3>
+        <ul>
+          <li>Conception d'outils de collecte (KoboToolbox et solutions numériques)</li>
+          <li>Conception de bases de données</li>
+          <li>Traitement et analyse des données</li>
+        </ul>
+      </article>
+
+      <article class="svc orange">
+        <svg class="avatar" viewBox="0 0 120 120" aria-hidden="true">
+          <g class="idle">
+            <circle class="body" cx="60" cy="98" r="22"/>
+            <circle class="head" cx="60" cy="48" r="24"/>
+            <path class="hair" d="M36 44 Q60 14 84 44 Q72 32 60 34 Q48 32 36 44Z"/>
+            <rect class="body" x="50" y="70" width="20" height="10" rx="3"/>
+            <circle class="eye blink" cx="51" cy="50" r="2.4"/>
+            <circle class="eye blink" cx="69" cy="50" r="2.4"/>
+            <path d="M52 60 Q60 66 68 60" fill="none" stroke="#2A1D14" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+          <g>
+            <rect x="44" y="82" width="34" height="18" rx="2" fill="#F5C78B"/>
+            <rect class="item" x="48" y="72" width="8" height="10" rx="2" fill="#1F3A68"/>
+            <rect class="item" x="62" y="70" width="8" height="12" rx="2" fill="#2E7D5B"/>
+          </g>
+        </svg>
+        <h3>Outils numériques (vente)</h3>
+        <ul>
+          <li>Ordinateurs et accessoires</li>
+          <li>Chargeurs, écrans, claviers</li>
+          <li>Disques durs et supports informatiques</li>
+          <li>Sites web, logiciels, applications mobiles</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="modes">
+      <span class="mode">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        À domicile</span>
+      <span class="mode">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>
+        En entreprise</span>
+      <span class="mode">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Partout au Sénégal</span>
+    </div>
+
+    <div class="contact-bar">
+      <div class="cb-cell">
+        <small>Appel / WhatsApp</small>
+        <strong>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <a href="tel:+221778374145">77 837 41 45</a>
+        </strong>
+      </div>
+      <div class="cb-cell">
+        <small>E-mail</small>
+        <strong class="small-val">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <a href="mailto:layet07@gmail.com">layet07@gmail.com</a>
+        </strong>
+      </div>
+      <div class="cb-cell">
+        <small>Localisation</small>
+        <strong class="small-val">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Foundiougne, Fatick
+        </strong>
+      </div>
+    </div>
+
+    <div class="delivery" aria-label="Zones de livraison">
+      <div class="track">
+        <div class="track-group">
+          <span>LIVRAISON DE MATÉRIEL INFORMATIQUE PARTOUT AU SÉNÉGAL</span><span class="sep">•</span>
+          <span>Dakar</span><span class="sep">•</span><span>Thiès</span><span class="sep">•</span><span>Kaolack</span><span class="sep">•</span>
+          <span>Saint-Louis</span><span class="sep">•</span><span>Ziguinchor</span><span class="sep">•</span><span>Tambacounda</span><span class="sep">•</span>
+          <span>Kolda</span><span class="sep">•</span><span>et toutes les régions</span><span class="sep">•</span>
+        </div>
+        <div class="track-group" aria-hidden="true">
+          <span>LIVRAISON DE MATÉRIEL INFORMATIQUE PARTOUT AU SÉNÉGAL</span><span class="sep">•</span>
+          <span>Dakar</span><span class="sep">•</span><span>Thiès</span><span class="sep">•</span><span>Kaolack</span><span class="sep">•</span>
+          <span>Saint-Louis</span><span class="sep">•</span><span>Ziguinchor</span><span class="sep">•</span><span>Tambacounda</span><span class="sep">•</span>
+          <span>Kolda</span><span class="sep">•</span><span>et toutes les régions</span><span class="sep">•</span>
+        </div>
+      </div>
+      <div class="truck">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" style="padding-top:0;">
+  <div class="wrap reveal">
+    <h2 class="section-title">Me contacter</h2>
+    <p class="section-sub">Pour une mission, un stage, un poste ou une collaboration, écrivez-moi ou appelez-moi.</p>
+    <div class="contact-grid">
+      <a class="btn btn-mail" href="mailto:layet07@gmail.com?subject=Prise%20de%20contact%20via%20votre%20portfolio">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        Envoyer un e-mail</a>
+      <a class="btn btn-wa" href="https://wa.me/221778374145?text=Bonjour%20Cheikh%2C%20je%20suis%20tomb%C3%A9%20sur%20votre%20portfolio%20et%20j%27aimerais%20%C3%A9changer%20avec%20vous%20au%20sujet%20d%27une%20opportunit%C3%A9." target="_blank" rel="noopener">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        Écrire sur WhatsApp</a>
+      <a class="contact-card" href="assets/CV_Cheikh_Abdoulaye_Fall_Thiam.pdf" download>
+        <span class="label-line">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          Télécharger le CV</span>
+        <small>Format PDF</small>
+      </a>
+    </div>
+    <p class="contact-phone">Téléphone : +221 77 837 41 45 · +221 76 550 39 08 · layet07@gmail.com</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Cheikh Abdoulaye Fall Thiam · Foundiougne, Sénégal · © 2026</div>
+</footer>
+
+<script>
+  // Apparition au défilement
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal, .svc').forEach(el => revealObserver.observe(el));
+
+  // Compteurs : le HTML contient déjà les vraies valeurs (SEO, accessibilité).
+  // Le script repart de 0 seulement au déclenchement de l'animation.
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  function countUp(el) {
+    const target = Number(el.dataset.count) || 0;
+    const start = performance.now();
+    el.textContent = '0';
+    (function frame(now) {
+      const t = Math.min(1, (now - start) / 1600);
+      el.textContent = Math.round(target * easeOut(t)).toLocaleString('fr-FR');
+      if (t < 1) requestAnimationFrame(frame);
+    })(start);
+  }
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { countUp(e.target); countObserver.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
+
+  // Barres de compétences
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.bar-fill').forEach(bar => { bar.style.width = bar.dataset.w + '%'; });
+        skillObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  const bars = document.getElementById('skillBars');
+  if (bars) skillObserver.observe(bars);
+
+  // Pipeline de données : déclenchement à l'apparition
+  const flowObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); flowObserver.unobserve(e.target); }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.flow').forEach(el => flowObserver.observe(el));
+
+  // Rôle qui se tape lui-même
+  const roles = ['Analyste Data', 'Développeur Python / Django', 'Technicien Supérieur en Informatique'];
+  const typed = document.getElementById('typed');
+  if (typed && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let r = 0, i = 0, deleting = false;
+    (function tick() {
+      const word = roles[r];
+      typed.textContent = word.slice(0, i);
+      if (!deleting && i < word.length) { i++; setTimeout(tick, 70); }
+      else if (!deleting) { deleting = true; setTimeout(tick, 1600); }
+      else if (i > 0) { i--; setTimeout(tick, 35); }
+      else { deleting = false; r = (r + 1) % roles.length; setTimeout(tick, 300); }
+    })();
+  } else if (typed) {
+    typed.textContent = roles[0];
+  }
+</script>
 </body>
 </html>
